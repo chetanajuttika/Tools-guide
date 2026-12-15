@@ -1,0 +1,283 @@
+
+
+Session 7: HTML Accessibility 
+1. What is web accessibility?
+Let's start with a simple question.
+
+Imagine you're building a website. Your users might include:
+
+A person who cannot see and uses a screen reader.
+
+A person who cannot use a mouse and navigates using a keyboard.
+
+A person with hearing difficulties.
+
+A person with temporary difficulties, like a broken arm.
+
+A person with cognitive or learning disabilities.
+
+Should all these people be able to use your website?
+
+Absolutely YES!
+
+Web accessibility means designing and developing websites so that people with different abilities can perceive, understand, navigate and interact with them.
+
+A real-world example
+Imagine this HTML:
+
+<img src="dog.jpg">
+
+A person who can see the image knows it's a dog.
+
+But what about someone using a screen reader?
+
+The screen reader might only announce "image" without explaining what the image contains.
+
+Now look at this:
+
+<img src="dog.jpg" alt="A brown dog playing in a garden">
+
+The alt attribute provides a text alternative that assistive technology can communicate to the user.
+
+That's accessibility in action!
+
+2. The four principles of accessibility (POUR)
+The Web Content Accessibility Guidelines (WCAG) are built around four important principles.
+
+P — Perceivable
+
+Users must be able to perceive the information.
+
+Example: Alternative text for images.
+
+O — Operable
+
+Users must be able to operate the interface.
+
+Example: Keyboard navigation.
+
+U — Understandable
+
+Information and interactions must be understandable.
+
+Example: Clear instructions and form labels.
+
+R — Robust
+
+Content must work reliably with different browsers and assistive technologies.
+
+Example: Correct semantic HTML.
+
+Remember the word POUR. We'll revisit these principles when we build our final project.
+
+3. Alternative text — alt attribute
+We already saw a small example. Let's understand it properly.
+
+The alt attribute provides a text alternative for an image.
+
+Example 1: Informative image
+
+<img src="flower.jpg" alt="A red rose in a glass vase">
+
+Example 2: Decorative image
+
+<img src="decoration.png" alt="">
+
+Why empty alt?
+
+Because decorative images don't provide meaningful information. We don't want screen readers announcing unnecessary descriptions.
+
+Example 3: Image that acts as a link
+
+<a href="home.html">
+    <img src="logo.png" alt="Go to homepage">
+</a>
+
+Here, the alternative text communicates the purpose of the linked image.
+
+Important
+Never use the image filename as a substitute for meaningful alternative text.
+
+Also, don't start every alt description with "Image of..." or "Picture of..." unnecessarily.
+
+4. Accessible forms
+Remember our previous HTML Forms session? We used <label>, <input>, <fieldset> and <legend>.
+
+These elements are important for accessibility too.
+
+Consider this:
+
+<label for="email">Email Address</label>
+<input type="email" id="email" name="email">
+
+Why is for="email" important?
+
+Because it connects the label to the input through the matching id.
+
+This allows assistive technology to identify what information the user needs to enter.
+
+Another example:
+
+<fieldset>
+    <legend>Select your learning mode</legend>
+
+    <input type="radio" id="online" name="mode" value="online">
+    <label for="online">Online</label>
+
+    <input type="radio" id="offline" name="mode" value="offline">
+    <label for="offline">Offline</label>
+</fieldset>
+
+Part 2 — Keyboard Accessibility
+Not everyone uses a mouse to navigate websites.
+
+Some users rely entirely on their keyboards.
+
+Common keyboard keys:
+Key	Purpose
+Tab	Move to the next interactive element
+Shift + Tab	Move backwards
+Enter	Activate links and buttons
+Space	Activate buttons and toggle checkboxes
+Arrow keys	Navigate certain controls
+Try this yourself
+Create a small HTML file:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Keyboard Accessibility</title>
+</head>
+<body>
+
+    <h1>Keyboard Navigation</h1>
+
+    <a href="https://www.google.com">Google</a>
+
+    <button>Click Me</button>
+
+    <input type="text" placeholder="Enter your name">
+
+    <input type="checkbox" id="agree">
+    <label for="agree">I agree</label>
+
+</body>
+</html>
+
+
+Open it in your browser.
+1. Don't touch your mouse.
+2. Press Tab.
+3. Observe which element receives focus.
+4. Keep pressing Tab.
+5. Try Shift + Tab.
+6. Press Space when the checkbox receives focus.
+Observation: The browser automatically provides keyboard support for native links, buttons and form controls.
+
+That's one reason we prefer semantic HTML over creating everything using generic elements
+
+
+
+
+Session 7 — Part 3: ARIA attributes
+ARIA stands for Accessible Rich Internet Applications.
+
+It provides additional information to assistive technologies, especially when standard HTML doesn't communicate enough about an interface.
+1. Why do we need ARIA?
+Imagine this:
+<div onclick="showMenu()">☰</div>
+
+
+A sighted user might recognize this as a menu button.
+
+But a screen reader may only announce it as a generic element.
+
+We can improve it:
+<div
+    role="button"
+    tabindex="0"
+    aria-label="Open menu"
+>
+    ☰
+</div>
+
+
+Now assistive technology has additional information:
+- role="button" tells it the element behaves like a button.
+- tabindex="0" makes it keyboard-focusable.
+- aria-label="Open menu" provides an accessible name.
+However, this still needs JavaScript keyboard handling for Enter and Space.
+
+The better solution is:
+<button type="button" aria-label="Open menu">
+    ☰
+</button>
+
+
+No need to recreate native button behaviour!
+2. Important ARIA attributes
+Attribute	Purpose
+aria-label	Provides an accessible name
+aria-labelledby	Uses another element's text as the accessible name
+aria-describedby	Connects additional descriptive information
+aria-hidden	Hides content from the accessibility tree
+aria-expanded	Communicates whether a control is expanded or collapsed
+aria-live	Announces dynamic content changes
+Let's understand three useful examples.
+
+Example A — aria-label
+<button aria-label="Close">
+    X
+</button>
+
+
+The screen reader can announce the button as "Close" rather than just "X".
+
+Example B — aria-describedby
+<label for="password">Password</label>
+
+<input
+    type="password"
+    id="password"
+    aria-describedby="password-help"
+>
+
+<p id="password-help">
+    Password must contain at least 8 characters.
+</p>
+
+
+The input is associated with additional instructions.
+
+Example C — aria-expanded
+<button
+    type="button"
+    aria-expanded="false"
+    aria-controls="menu"
+>
+    Menu
+</button>
+
+<nav id="menu" hidden>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+</nav>
+
+
+When JavaScript opens the menu, it should update aria-expanded to true and remove hidden. When closed, it should reverse both.
+3. Three golden ARIA rules
+1. Prefer semantic HTML whenever possible.
+2. Don't add ARIA attributes unnecessarily.
+3. Never use aria-hidden="true" on an interactive element that users still need to access.
+Remember this principle:
+
+No ARIA is better than bad ARIA.
+
+
+Next: Accessibility Testing
+Let's learn how to check whether our webpage is accessible.
+
+Three useful tools:
+1. Keyboard testing: Navigate your entire webpage using Tab, Shift + Tab, Enter and Space.
+2. Screen readers: Try NVDA (Windows) to understand how visually impaired users experience your webpage.
+3. Browser accessibility tools: Chrome DevTools provides an Accessibility section to inspect accessible names, roles and properties.
+One important habit: Don't rely only on automated accessibility tools. Manual keyboard and screen-reader testing matter too.
